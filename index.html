@@ -616,6 +616,8 @@
   .map-body{padding:14px 16px; overflow-y:auto}
   .map-body p.map-hint{margin:0 0 10px; font-size:.9rem}
   #leafletMap{height:52vh; min-height:300px; width:100%; border:1px solid var(--line); border-radius:12px; background:#E9E5D6}
+  .lemon-pin-icon{background:transparent !important; border:none !important; filter:drop-shadow(0 3px 4px rgba(32,33,36,.35))}
+  .lemon-pin-icon svg{display:block}
   .map-status{font-size:.86rem; font-weight:700; color:var(--ink-strong); margin:10px 0 0; min-height:1.4em}
   .map-actions{display:flex; gap:10px; flex-wrap:wrap; padding:0 16px 16px}
   .map-actions button{flex:1 1 auto; border-radius:11px; padding:11px 16px; font-weight:800; font-size:.95rem; font-family:inherit}
@@ -2281,17 +2283,19 @@ function closeMapModal(){ $("mapModal").classList.remove("on"); }
 function initLeafletMap(){
   var start = deliveryCoords || MAP_CENTER;
   if (!leafletState.map){
-    L.Icon.Default.mergeOptions({
-      iconRetinaUrl:"https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-      iconUrl:"https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-      shadowUrl:"https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png"
+    var lemonPinIcon=L.divIcon({
+      className:"lemon-pin-icon",
+      html:'<svg width="36" height="44" viewBox="0 0 36 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 1C9.7 1 3 7.7 3 16c0 10.5 15 27 15 27s15-16.5 15-27C33 7.7 26.3 1 18 1z" fill="#F5D928" stroke="#202124" stroke-width="2"/><circle cx="18" cy="16" r="6.5" fill="#202124"/><circle cx="18" cy="16" r="2.8" fill="#F5D928"/></svg>',
+      iconSize:[36,44],
+      iconAnchor:[18,44]
     });
     leafletState.map=L.map("leafletMap").setView([start.lat, start.lng], 13);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom:19,
-      attribution:"&copy; OpenStreetMap contributors"
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      maxZoom:20,
+      subdomains:"abcd",
+      attribution:"&copy; OpenStreetMap contributors &copy; CARTO"
     }).addTo(leafletState.map);
-    leafletState.marker=L.marker([start.lat, start.lng], {draggable:true}).addTo(leafletState.map);
+    leafletState.marker=L.marker([start.lat, start.lng], {draggable:true, icon:lemonPinIcon}).addTo(leafletState.map);
     leafletState.map.on("click", function(e){ leafletState.marker.setLatLng(e.latlng); });
   } else {
     leafletState.map.setView([start.lat, start.lng], 13);
@@ -2321,24 +2325,15 @@ function confirmMapLocation(){
   var ll=leafletState.marker.getLatLng();
   var lat=+ll.lat.toFixed(6), lng=+ll.lng.toFixed(6);
   deliveryCoords={lat:lat, lng:lng};
-  var btn=$("mapConfirmBtn");
-  btn.disabled=true; btn.textContent="بنجيب العنوان…";
-  function done(addrText){
-    btn.disabled=false; btn.textContent="تأكيد الموقع";
-    $("deliveryAddress").value=addrText;
-    var link=$("deliveryMapLink");
-    link.href="https://maps.google.com/?q="+lat+","+lng;
-    link.style.display="inline";
-    closeMapModal();
-    toast("اتحدد عنوان التوصيل من الخريطة ✅");
+  var addr=$("deliveryAddress");
+  if (!addr.value.trim()){
+    addr.value="موقع على الخريطة ("+lat+", "+lng+")";
   }
-  fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat="+lat+"&lon="+lng+"&accept-language=ar")
-    .then(function(r){ if (!r.ok) throw new Error("nominatim"); return r.json(); })
-    .then(function(d){
-      if (d && d.display_name) done(d.display_name);
-      else done("موقع على الخريطة ("+lat+", "+lng+")");
-    })
-    .catch(function(){ done("موقع على الخريطة ("+lat+", "+lng+")"); });
+  var link=$("deliveryMapLink");
+  link.href="https://maps.google.com/?q="+lat+","+lng;
+  link.style.display="inline";
+  closeMapModal();
+  toast("اتحدد عنوان التوصيل من الخريطة ✅");
 }
 document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeMapModal(); });
 $("mapModal").addEventListener("click", function(e){ if (e.target===this) closeMapModal(); });
