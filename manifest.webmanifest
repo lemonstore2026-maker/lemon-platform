@@ -1,5 +1,5 @@
 {
-  "background_color": "#F4F7FB",
+  "background_color": "#FFFBEA",
   "dir": "rtl",
   "display": "standalone",
   "icons": [
@@ -28,6 +28,6 @@
   "scope": "./",
   "short_name": "منصة ليمون",
   "start_url": "./index.html",
-  "theme_color": "#0057B8",
+  "theme_color": "#202124",
   "id": "./index.html"
 }
