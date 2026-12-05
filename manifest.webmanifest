@@ -1,0 +1,33 @@
+{
+  "background_color": "#F4F7FB",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "ar",
+  "name": "منصة ليمون",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "منصة ليمون",
+  "start_url": "./index.html",
+  "theme_color": "#0057B8",
+  "id": "./index.html"
+}
