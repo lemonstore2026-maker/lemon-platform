@@ -583,6 +583,49 @@
     .mishwar-hbtn .ci{width:21px; height:21px}
     .cart-btn{margin-inline-start:0}
   }
+
+  /* ---------- خريطة اختيار عنوان التوصيل (Leaflet) — هوية v5 ---------- */
+  .map-pick-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:-4px 0 12px}
+  .map-pick-btn{
+    background:var(--yellow); color:#202124; border:1px solid #202124; border-radius:10px;
+    padding:8px 16px; font-weight:800; font-size:.92rem; font-family:inherit;
+  }
+  .map-pick-btn:hover{background:var(--yellow-dark)}
+  .map-pick-btn:focus-visible{outline:3px solid #202124; outline-offset:2px}
+  .map-glink{font-size:.85rem; font-weight:700; color:var(--ink-strong); text-decoration:underline}
+  .map-glink:hover{color:#202124}
+  .map-modal{
+    position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center;
+    background:rgba(32,33,36,.62); padding:14px;
+  }
+  .map-modal.on{display:flex}
+  .map-box{
+    background:var(--ivory); color:var(--ink); border:1px solid #202124; border-radius:14px;
+    width:100%; max-width:640px; max-height:92vh; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .map-box-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#202124; color:#FFFBEA; padding:12px 16px;
+  }
+  .map-box-head h3{color:#FFFBEA; font-size:1.05rem; margin:0}
+  .map-close{
+    background:transparent; border:1px solid #FFFBEA; color:#FFFBEA; border-radius:9px;
+    width:36px; height:36px; font-size:1.05rem; line-height:1; flex:none;
+  }
+  .map-close:hover{background:rgba(255,251,234,.16)}
+  .map-body{padding:14px 16px; overflow-y:auto}
+  .map-body p.map-hint{margin:0 0 10px; font-size:.9rem}
+  #leafletMap{height:52vh; min-height:300px; width:100%; border:1px solid var(--line); border-radius:12px; background:#E9E5D6}
+  .map-status{font-size:.86rem; font-weight:700; color:var(--ink-strong); margin:10px 0 0; min-height:1.4em}
+  .map-actions{display:flex; gap:10px; flex-wrap:wrap; padding:0 16px 16px}
+  .map-actions button{flex:1 1 auto; border-radius:11px; padding:11px 16px; font-weight:800; font-size:.95rem; font-family:inherit}
+  .map-confirm-btn{background:var(--yellow); color:#202124; border:1px solid #202124}
+  .map-confirm-btn:hover{background:var(--yellow-dark)}
+  .map-locate-btn{background:#202124; color:#FFFBEA; border:1px solid #202124}
+  .map-locate-btn:hover{background:#323234}
+  .map-cancel-btn{background:transparent; color:var(--ink-strong); border:1px solid var(--line)}
+  .map-cancel-btn:hover{border-color:#202124}
+  @media (max-width:640px){ #leafletMap{height:46vh; min-height:260px} .map-actions button{flex:1 1 100%} }
 </style>
 </head>
 <body>
@@ -807,8 +850,12 @@
               </select>
             </label>
             <label class="f">العنوان بالتفصيل *
-              <textarea required name="address" rows="2" placeholder="الشارع، علامة مميزة، جنب إيه بالظبط"></textarea>
+              <textarea required name="address" id="deliveryAddress" rows="2" placeholder="الشارع، علامة مميزة، جنب إيه بالظبط"></textarea>
             </label>
+            <div class="map-pick-row">
+              <button type="button" class="map-pick-btn" onclick="openMapModal()">📍 حدد من الخريطة</button>
+              <a class="map-glink" id="deliveryMapLink" href="#" target="_blank" rel="noopener" style="display:none">عرض على خرائط جوجل</a>
+            </div>
             <label class="f">ملحوظة للمحل أو الكابتن (اختياري)
               <input name="note" placeholder="مثال: الطباعة على المج من الناحيتين" />
             </label>
@@ -1183,6 +1230,26 @@
 <div class="cart-bar" id="cartBar">
   <div class="sum"><b id="cartBarTotal">٠ ج</b><span id="cartBarCount">٠ منتج في السلة</span></div>
   <button onclick="go('checkout')">كمّل الطلب ←</button>
+</div>
+
+<!-- نافذة خريطة اختيار عنوان التوصيل — Leaflet + OpenStreetMap (تُحمَّل كسولًا عند أول فتح) -->
+<div class="map-modal" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+  <div class="map-box">
+    <div class="map-box-head">
+      <h3 id="mapModalTitle">📍 حدد عنوان التوصيل على الخريطة</h3>
+      <button type="button" class="map-close" onclick="closeMapModal()" aria-label="إغلاق الخريطة">✕</button>
+    </div>
+    <div class="map-body">
+      <p class="map-hint">اسحب الدبوس أو اضغط على مكانك في الخريطة، وبعدين اضغط «تأكيد الموقع» وهنكتب العنوان مكانك.</p>
+      <div id="leafletMap" dir="ltr"></div>
+      <p class="map-status" id="mapStatus" role="status"></p>
+    </div>
+    <div class="map-actions">
+      <button type="button" class="map-locate-btn" onclick="locateOnMap()">📍 مكاني الحالي</button>
+      <button type="button" class="map-confirm-btn" id="mapConfirmBtn" onclick="confirmMapLocation()">تأكيد الموقع</button>
+      <button type="button" class="map-cancel-btn" onclick="closeMapModal()">إلغاء</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -1976,6 +2043,7 @@ function placeOrder(ev){
     id:"LEM-"+orderSeq, items:items, sub:sub, fee:fee, total:sub+fee,
     name:f.name.value, phone:f.phone.value, village:f.village.value,
     address:f.address.value, note:f.note.value, status:0,
+    coords: deliveryCoords ? {lat:deliveryCoords.lat, lng:deliveryCoords.lng} : null,
     captain:"كابتن عيّنة — موتوسيكل مسجل في التطبيق",
     time:new Date().toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})
   };
@@ -1983,11 +2051,14 @@ function placeOrder(ev){
   items.forEach(function(it){ wa.push("- "+it.name+" × "+it.qty+" ("+fmt(it.price*it.qty)+")"); });
   if (items.some(function(it){ return it.cat==="pharmacy"; })) wa.push("للأدوية: أرفق صورة الوصفة السارية مع الطلب");
   wa.push("المجموع: "+fmt(sub),"التوصيل: "+fmt(fee),"الإجمالي: "+fmt(order.total)+" (كاش عند الاستلام)","الاسم: "+order.name,"الموبايل: "+order.phone,"المنطقة: "+order.village,"العنوان: "+order.address);
+  if (order.coords) wa.push("موقع التوصيل على خرائط جوجل: https://maps.google.com/?q="+order.coords.lat+","+order.coords.lng);
   if (order.note) wa.push("ملاحظات: "+order.note);
   $("orderWaBtn").href=waLink(wa.join("\n"));
   orders.unshift(order);
   cart={}; renderProducts(); renderCart(); renderOrders();
   f.reset();
+  deliveryCoords=null;
+  var dl=$("deliveryMapLink"); if (dl){ dl.style.display="none"; dl.href="#"; }
   $("orderSuccessText").textContent="رقم طلبك "+order.id+" — الإجمالي "+fmt(order.total)+" كاش عند الاستلام. المنصة مش بتستلم الطلب تلقائيًا: الطلب يوصل بس لما تبعته إنت على واتساب بالزرار تحت. والتتبع في «طلباتي» تجريبي.";
   $("orderSuccess").classList.add("on");
   toast("جهّزنا طلبك "+order.id+" — ابعته على واتساب");
@@ -2008,6 +2079,7 @@ function renderOrders(){
         }).join("")
       +'</ol>'
       +'<p class="o-meta">الإجمالي: <b>'+fmt(o.total)+'</b> (شامل التوصيل '+fmt(o.fee)+') · الدفع عند الاستلام · العنوان: '+o.village+' — '+o.address+'<br/>'
+      +(o.coords ? '<a class="map-glink" target="_blank" rel="noopener" href="https://maps.google.com/?q='+o.coords.lat+','+o.coords.lng+'">📍 موقع التوصيل على خرائط جوجل</a><br/>' : '')
       +(o.status>=2 ? 'الكابتن: '+o.captain+' · ' : '')+'اتعمل الساعة '+o.time+'</p>'
       +(o.status<3
         ? '<button class="advance-btn" onclick="advanceOrder('+idx+')">محاكاة: انقل الطلب للخطوة اللي بعدها ←</button>'
@@ -2167,6 +2239,109 @@ function runCalc(){
   $("calcDelivery").textContent=fmt(delivery);
   $("calcMonthly").textContent=fmt((commission+delivery)*30);
 }
+
+/* ================= خريطة اختيار عنوان التوصيل (Leaflet — تحميل كسول) ================= */
+var MAP_CENTER={lat:30.66, lng:31.58}; /* ههيا / صبيح — الشرقية */
+var deliveryCoords=null;
+var leafletState={ loaded:false, loading:false, map:null, marker:null, callbacks:[] };
+
+function loadLeaflet(cb){
+  if (leafletState.loaded){ cb(); return; }
+  leafletState.callbacks.push(cb);
+  if (leafletState.loading) return;
+  leafletState.loading=true;
+  var css=document.createElement("link");
+  css.rel="stylesheet";
+  css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+  document.head.appendChild(css);
+  var js=document.createElement("script");
+  js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  js.onload=function(){
+    leafletState.loaded=true; leafletState.loading=false;
+    var cbs=leafletState.callbacks; leafletState.callbacks=[];
+    cbs.forEach(function(fn){ fn(); });
+  };
+  js.onerror=function(){
+    leafletState.loading=false; leafletState.callbacks=[];
+    $("mapStatus").textContent="معلش، مقدرناش نحمّل الخريطة — اتأكد من اتصال الإنترنت وحاول تاني.";
+  };
+  document.head.appendChild(js);
+}
+
+function openMapModal(){
+  $("mapModal").classList.add("on");
+  $("mapStatus").textContent="بنحمّل الخريطة…";
+  loadLeaflet(function(){
+    initLeafletMap();
+    $("mapStatus").textContent="";
+  });
+}
+function closeMapModal(){ $("mapModal").classList.remove("on"); }
+
+function initLeafletMap(){
+  var start = deliveryCoords || MAP_CENTER;
+  if (!leafletState.map){
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl:"https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+      iconUrl:"https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+      shadowUrl:"https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png"
+    });
+    leafletState.map=L.map("leafletMap").setView([start.lat, start.lng], 13);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom:19,
+      attribution:"&copy; OpenStreetMap contributors"
+    }).addTo(leafletState.map);
+    leafletState.marker=L.marker([start.lat, start.lng], {draggable:true}).addTo(leafletState.map);
+    leafletState.map.on("click", function(e){ leafletState.marker.setLatLng(e.latlng); });
+  } else {
+    leafletState.map.setView([start.lat, start.lng], 13);
+    leafletState.marker.setLatLng([start.lat, start.lng]);
+  }
+  setTimeout(function(){ if (leafletState.map) leafletState.map.invalidateSize(); }, 60);
+}
+
+function locateOnMap(){
+  var st=$("mapStatus");
+  if (!navigator.geolocation){ st.textContent="المتصفح ده مش بيدعم تحديد الموقع — حرّك الدبوس يدويًا."; return; }
+  st.textContent="بندور على موقعك…";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var ll={lat:pos.coords.latitude, lng:pos.coords.longitude};
+    if (leafletState.map && leafletState.marker){
+      leafletState.marker.setLatLng([ll.lat, ll.lng]);
+      leafletState.map.setView([ll.lat, ll.lng], 16);
+    }
+    st.textContent="لقينا موقعك ✅ — راجعه على الخريطة وبعدين أكّد.";
+  }, function(){
+    st.textContent="مقدرناش نوصل لموقعك (الإذن مرفوض أو التحديد مش متاح) — الخريطة فضلت على ههيا/صبيح، حرّك الدبوس يدويًا.";
+  }, {timeout:10000});
+}
+
+function confirmMapLocation(){
+  if (!leafletState.marker){ closeMapModal(); return; }
+  var ll=leafletState.marker.getLatLng();
+  var lat=+ll.lat.toFixed(6), lng=+ll.lng.toFixed(6);
+  deliveryCoords={lat:lat, lng:lng};
+  var btn=$("mapConfirmBtn");
+  btn.disabled=true; btn.textContent="بنجيب العنوان…";
+  function done(addrText){
+    btn.disabled=false; btn.textContent="تأكيد الموقع";
+    $("deliveryAddress").value=addrText;
+    var link=$("deliveryMapLink");
+    link.href="https://maps.google.com/?q="+lat+","+lng;
+    link.style.display="inline";
+    closeMapModal();
+    toast("اتحدد عنوان التوصيل من الخريطة ✅");
+  }
+  fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat="+lat+"&lon="+lng+"&accept-language=ar")
+    .then(function(r){ if (!r.ok) throw new Error("nominatim"); return r.json(); })
+    .then(function(d){
+      if (d && d.display_name) done(d.display_name);
+      else done("موقع على الخريطة ("+lat+", "+lng+")");
+    })
+    .catch(function(){ done("موقع على الخريطة ("+lat+", "+lng+")"); });
+}
+document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeMapModal(); });
+$("mapModal").addEventListener("click", function(e){ if (e.target===this) closeMapModal(); });
 
 /* ================= Init ================= */
 renderTiles(); renderChips(); renderCatBar(); renderProducts(); renderCart(); renderOrders(); runCalc();
