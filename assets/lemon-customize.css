@@ -1,0 +1,134 @@
+/* LEMON platform — personal customization (drag & drop) + central icon contexts.
+   Icons come only from assets/lemon-icons/ (sprite.svg + lemon-icons.css/js):
+   one approved SVG per function, no PNG icons, no Emoji.
+   Custom order/visibility is stored in localStorage on this device only —
+   the site is static (no server, no accounts/permissions), so a customer's
+   arrangement never changes the shared official order for anyone else. */
+
+/* ---- central-icon colour contexts (library default is deep green) ---- */
+nav.mainnav .lemon-icon, .anav .lemon-icon, .cart-btn .lemon-icon,
+.mishwar-hbtn .lemon-icon, footer .lemon-icon, .submit-btn .lemon-icon,
+.cat-bar-btn.active .lemon-icon, .chip.active .lemon-icon,
+.customize-bar .lemon-icon, .mishwar-btn .lemon-icon{color:currentColor}
+nav.mainnav button, .anav button{display:inline-flex; align-items:center; gap:6px}
+.chip{display:inline-flex; align-items:center; gap:6px}
+.chip .lemon-icon{width:18px; height:18px}
+.chip.chip-hidden{opacity:.45; border-style:dashed}
+.card .p-ico .lemon-icon{width:34px; height:34px; color:#153D32}
+.stat-ico{display:flex; justify-content:center; margin-bottom:4px}
+.stat-ico .lemon-icon{width:26px; height:26px}
+.admin-sec h3{display:flex; align-items:center; gap:8px}
+.status-pill{display:inline-flex; align-items:center; gap:6px}
+.status-pill .lemon-icon, .track li .lemon-icon{width:17px; height:17px; vertical-align:-3px}
+.track li .lemon-icon{margin-inline-end:4px}
+.map-glink .lemon-icon{width:16px; height:16px; vertical-align:-3px}
+.admin-lock-btn, .back-btn, .map-close{display:inline-flex; align-items:center; gap:7px}
+.search-ico{display:inline-flex; align-items:center}
+.search-ico .lemon-icon{width:24px; height:24px}
+@media (prefers-color-scheme: dark){
+  .lemon-icon{color:#F7F5E9}
+  .ct-chip .lemon-icon, .ct-badge .lemon-icon, .bf-ico .lemon-icon,
+  .card .p-ico .lemon-icon{color:#153D32}
+  .cat-bar-btn .lemon-icon, .chip .lemon-icon{color:#F7F5E9}
+  .cat-bar-btn.active .lemon-icon, .chip.active .lemon-icon{color:#fff}
+}
+
+/* ---- customize entry points ---- */
+.customize-btn{
+  display:inline-flex; align-items:center; gap:7px; background:transparent;
+  border:1.5px solid rgba(247,245,233,.55); color:#F7F5E9; font-weight:800;
+  border-radius:10px; padding:8px 13px; font-size:.92rem; white-space:nowrap;
+}
+.customize-btn:hover{border-color:#C8F169; color:#C8F169}
+.customize-btn[aria-pressed="true"]{background:#C8F169; color:#153D32; border-color:#C8F169}
+.customize-btn .lemon-icon{color:currentColor; width:19px; height:19px}
+.customize-link{
+  display:inline-flex; align-items:center; gap:7px; margin-inline-start:auto;
+  background:var(--paper); border:1.5px dashed var(--green-500,#4D9B69);
+  color:var(--ink-strong); font-weight:800; border-radius:999px;
+  padding:7px 15px; font-size:.88rem;
+}
+.customize-link:hover{border-style:solid}
+.customize-link[aria-pressed="true"]{background:#C8F169; color:#153D32; border-style:solid}
+.customize-link .lemon-icon{width:18px; height:18px; color:currentColor}
+
+/* ---- customize toolbar ---- */
+.customize-bar{
+  position:fixed; bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+  inset-inline:16px; z-index:80; max-width:900px; margin:0 auto;
+  background:#153D32; color:#F7F5E9; border:2px solid #C8F169; border-radius:18px;
+  box-shadow:0 16px 38px rgba(21,61,50,.45); padding:13px 16px;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.customize-bar[hidden]{display:none}
+.customize-bar .cb-text{flex:1 1 300px; min-width:240px}
+.customize-bar b{color:#C8F169; font-size:1.02rem}
+.customize-bar p{margin:2px 0 0; font-size:.88rem; line-height:1.55}
+.customize-bar .cb-actions{display:flex; gap:8px; flex-wrap:wrap}
+.customize-bar button{
+  display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:.9rem;
+  border-radius:10px; padding:9px 15px; border:1.5px solid rgba(247,245,233,.5);
+  background:transparent; color:#F7F5E9;
+}
+.customize-bar button:hover{border-color:#C8F169; color:#C8F169}
+.customize-bar button.cb-done{background:#C8F169; color:#153D32; border-color:#C8F169}
+.customize-bar button .lemon-icon{width:18px; height:18px}
+body.customizing{padding-bottom:150px}
+body.customizing .cart-bar{bottom:calc(150px + env(safe-area-inset-bottom, 0px))}
+
+/* ---- draggable items ---- */
+.dnd-wrap{position:relative; display:inline-flex; flex:none}
+.cat-tile-wrap{position:relative; display:block; height:100%}
+.cat-tile-wrap .cat-tile{width:100%; height:100%}
+.stat-card, .admin-sec{position:relative}
+.dnd-controls{
+  position:absolute; top:6px; inset-inline-end:6px; z-index:7;
+  display:none; gap:4px;
+}
+body.customizing .dnd-controls{display:flex}
+body.customizing [data-dnd-item]{outline:1.5px dashed rgba(77,155,105,.75); outline-offset:2px}
+.dnd-controls button{
+  width:31px; height:31px; min-height:31px; padding:0; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:#fff; color:#153D32; border:1.5px solid #4D9B69;
+  box-shadow:0 2px 8px rgba(21,61,50,.28);
+}
+.dnd-controls button .lemon-icon{width:18px; height:18px; color:#153D32}
+.dnd-controls .dnd-handle{cursor:grab; touch-action:none}
+.dnd-controls .dnd-handle:active{cursor:grabbing}
+.dnd-controls .dnd-eye[aria-pressed="true"]{background:#F4C94E}
+body.customizing .dnd-wrap > button{padding-inline-end:72px}
+body.customizing .admin-sec{padding-top:8px}
+
+/* hidden on this device: gone normally, dimmed (restorable) while customizing */
+.dnd-hidden{display:none !important}
+body.customizing .dnd-wrap.dnd-hidden{display:inline-flex !important; opacity:.45}
+body.customizing .cat-tile-wrap.dnd-hidden,
+body.customizing .stat-card.dnd-hidden,
+body.customizing .admin-sec.dnd-hidden{display:block !important; opacity:.45}
+
+/* drag visuals: placeholder in flow = drop indicator, clone follows pointer */
+.dnd-placeholder{opacity:.35 !important; outline:2.5px dashed #4D9B69 !important; outline-offset:2px}
+.dnd-clone{
+  position:fixed; z-index:999; margin:0; pointer-events:none; opacity:.94;
+  box-shadow:0 18px 40px rgba(21,61,50,.45); border-radius:14px;
+}
+.dnd-clone .dnd-controls{display:none !important}
+[data-dnd-item]{position:relative}
+.cat-tile-wrap, .stat-card, .admin-sec{position:relative}
+.dnd-drop-before::before, .dnd-drop-after::after{
+  content:""; position:absolute; z-index:8; background:#F4C94E; border-radius:99px;
+  top:2px; bottom:2px; width:5px;
+}
+.dnd-drop-before::before{inset-inline-start:-6px}
+.dnd-drop-after::after{inset-inline-end:-6px}
+.cat-tiles .dnd-drop-before::before, .stat-grid .dnd-drop-before::before,
+#adminDash .admin-sec.dnd-drop-before::before{
+  inset-inline:2px; top:-7px; bottom:auto; width:auto; height:5px;
+}
+.cat-tiles .dnd-drop-after::after, .stat-grid .dnd-drop-after::after,
+#adminDash .admin-sec.dnd-drop-after::after{
+  inset-inline:2px; top:auto; bottom:-7px; width:auto; height:5px;
+}
+.dnd-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+@media (prefers-reduced-motion: reduce){ .dnd-clone{transition:none} }
