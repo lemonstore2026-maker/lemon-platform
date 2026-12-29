@@ -2769,5 +2769,21 @@ header nav button:hover svg{color:#151515}
   bar.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
 })();
 </script>
+
+<script>
+(function(){
+  function fix(){
+    document.querySelectorAll('.lm-slide').forEach(function(slide){
+      if(slide.textContent.indexOf('مشوار')>-1){
+        slide.querySelector('h2').innerHTML='101 <em>دليفري</em>';
+        slide.querySelector('p').textContent='توصيل مدار 101 — طلباتك من أي قسم توصلك لباب البيت.';
+        var b=slide.querySelector('button'); b.textContent='اطلب التوصيل';
+        b.onclick=function(e){e.stopPropagation();location.href='https://lemonstore2026-maker.github.io/lemon-delivery/';};
+      }
+    });
+  }
+  fix(); setTimeout(fix,600); setTimeout(fix,1600);
+})();
+</script>
 </body>
 </html>
