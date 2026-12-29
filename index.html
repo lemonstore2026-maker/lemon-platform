@@ -2654,7 +2654,7 @@ header *{border-color:rgba(255,255,255,.14)!important}
 <script>
 (function(){
   document.querySelectorAll('div,section,p').forEach(function(el){
-    if(el.children.length<4 && el.textContent.indexOf('نموذج أولي للتجربة')>-1 && el.textContent.length<900){
+    if(el.children.length<4 && (el.textContent.indexOf('نموذج أولي')>-1) && el.textContent.length<900){
       el.style.display='none';
     }
   });
