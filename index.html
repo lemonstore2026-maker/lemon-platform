@@ -2751,5 +2751,23 @@ header nav button:hover svg{color:#151515}
   b.onclick=function(e){e.stopPropagation();location.href='https://lemonstore2026-maker.github.io/lemon-delivery/';};
 })();
 </script>
+
+<style>
+/* ===== شريط سحب الأقسام (2026-12-29) ===== */
+.anav-in{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;cursor:grab;scroll-behavior:smooth;padding-inline:12px}
+.anav-in.dragging{cursor:grabbing;scroll-behavior:auto}
+.anav button{flex:0 0 auto!important;white-space:nowrap!important}
+</style>
+<script>
+(function(){
+  var bar=document.querySelector('.anav-in'); if(!bar)return;
+  var down=false,sx=0,sl=0,moved=false;
+  bar.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sl=bar.scrollLeft;bar.classList.add('dragging');});
+  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;
+    if(Math.abs(dx)>4)moved=true; bar.scrollLeft=sl-dx;});
+  addEventListener('pointerup',function(){down=false;bar.classList.remove('dragging');});
+  bar.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+})();
+</script>
 </body>
 </html>
