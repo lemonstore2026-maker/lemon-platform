@@ -2785,5 +2785,52 @@ header nav button:hover svg{color:#151515}
   fix(); setTimeout(fix,600); setTimeout(fix,1600);
 })();
 </script>
+
+<style>
+/* ===== بار فسفوري + شريط تمرير ظاهر (2026-12-29) ===== */
+.anav{background:#fff!important}
+.anav-in{scrollbar-width:thin!important;scrollbar-color:#00E600 #EDEBE2;padding-bottom:8px}
+.anav-in::-webkit-scrollbar{display:block!important;height:8px}
+.anav-in::-webkit-scrollbar-track{background:#EDEBE2;border-radius:99px}
+.anav-in::-webkit-scrollbar-thumb{background:#00E600;border-radius:99px}
+.anav button{background:#E9FFE9!important}
+.anav button::after{border-color:#00E600!important}
+.anav button:hover{background:#00FF00!important;color:#151515!important}
+.anav button.active{background:#00FF00!important;color:#151515!important}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('nav,div').forEach(function(el){
+    var t=el.textContent;
+    if(el.children.length>=4 && el.children.length<=9 && t.indexOf('الرئيسية')>-1 && t.indexOf('انضم كمحل')>-1 && t.length<220){
+      el.style.background='#00FF00';
+      el.querySelectorAll('button,a').forEach(function(b){b.style.color='#151515';});
+    }
+  });
+})();
+</script>
+
+<style>
+.lm-101logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lm-101logo .mark{width:74px;height:74px;border-radius:20px;background:#151515;display:grid;place-items:center;color:#F5E000;font-weight:900;font-size:1.5rem;position:relative;overflow:hidden}
+.lm-101logo .mark::after{content:"";position:absolute;inset:8px;border:2px dashed #00E600;border-radius:50%;animation:lmSpin 9s linear infinite}
+@keyframes lmSpin{to{transform:rotate(360deg)}}
+.lm-101logo b{font-size:1.35rem;color:#151515}
+.lm-101logo span{display:block;font-size:.85rem;font-weight:800;color:#444}
+</style>
+<script>
+(function(){
+  function add(){
+    document.querySelectorAll('.lm-slide').forEach(function(slide){
+      if(slide.textContent.indexOf('101')>-1 && slide.textContent.indexOf('دليفري')>-1 && !slide.querySelector('.lm-101logo')){
+        var logo=document.createElement('div'); logo.className='lm-101logo';
+        logo.innerHTML='<div class="mark">101</div><div><b>101 دليفري</b><span>ONE O ONE DELIVERY</span></div>';
+        slide.insertBefore(logo,slide.firstChild);
+      }
+    });
+  }
+  add(); setTimeout(add,700); setTimeout(add,1800);
+})();
+</script>
 </body>
 </html>
