@@ -2629,5 +2629,70 @@ header *{border-color:rgba(255,255,255,.14)!important}
   });
 })();
 </script>
+
+<style>
+/* ===== شريط الأقسام الأبيض (2026-12-29) ===== */
+.anav{background:#fff!important;border-block:1px solid #E4E1D4}.anav-in{overflow-x:auto;scrollbar-width:none}.anav-in::-webkit-scrollbar{display:none}.cat-bar{background:#fff!important;border-block:1px solid #E4E1D4;overflow-x:auto;scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.anav button{position:relative;color:#151515!important;background:transparent!important;border:0!important;padding:12px 16px!important;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important}.anav button::after{content:"";position:absolute;inset:6px 8px;border:2px solid #F5E000;border-radius:12px;opacity:0;transform:scale(.92);transition:opacity .25s,transform .25s cubic-bezier(.22,1,.36,1);pointer-events:none}.anav button:hover::after,.anav button.active::after{opacity:1;transform:scale(1)}.cat-bar-btn{position:relative;color:#151515!important;background:transparent!important;border:0!important;padding:12px 16px!important;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.cat-bar-btn::after{content:"";position:absolute;inset:6px 8px;border:2px solid #F5E000;border-radius:12px;opacity:0;transform:scale(.92);transition:opacity .25s,transform .25s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.cat-bar-btn:hover::after,.cat-bar-btn.active::after{opacity:1;transform:scale(1)}
+.cat-bar-btn.active{color:#151515!important;font-weight:900}
+.cat-bar-btn svg{color:#151515}
+</style>
+
+<style>
+/* ===== بار الأقسام الملوّن + إزالة تنبيه التجربة (2026-12-29) ===== */
+.anav{background:#fff!important}
+.anav button{border-radius:14px;margin:6px 3px;background:#F2F0E9!important;transition:transform .25s,background .25s,color .25s}
+.anav button::after{border-color:#39FF14!important;inset:0;border-radius:14px}
+.anav button:hover{background:#151515!important;color:#39FF14!important;transform:translateY(-2px)}
+.anav button:hover svg{color:#39FF14}
+.anav button.active{background:#39FF14!important;color:#151515!important}
+.trial-note,.demo-note{display:none!important}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('div,section,p').forEach(function(el){
+    if(el.children.length<4 && el.textContent.indexOf('نموذج أولي للتجربة')>-1 && el.textContent.length<900){
+      el.style.display='none';
+    }
+  });
+})();
+</script>
+
+<style>
+/* ===== بانران مربعان كإعلانات (2026-12-29) ===== */
+.lm-promo-in{background:transparent!important;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:visible}
+.lm-slide{position:relative!important;opacity:1!important;pointer-events:auto!important;aspect-ratio:1/1;max-height:460px;border-radius:22px;padding:clamp(22px,3.5vw,40px);justify-content:flex-end}
+.lm-slide:nth-child(1){background:#151515}
+.lm-slide:nth-child(2){background:#F5E000;color:#151515}
+.lm-slide:nth-child(2) h2{color:#151515}
+.lm-slide:nth-child(2) h2 em{color:#151515;text-decoration:underline;text-decoration-color:#39FF14;text-decoration-thickness:5px}
+.lm-slide:nth-child(2) p{color:#333}
+.lm-slide:nth-child(2) button{background:#151515!important;color:#F5E000!important}
+.lm-slide:nth-child(3){display:none!important}
+.lm-dots{display:none!important}.lm-slide h2 .w{opacity:1!important;transform:none!important}
+@media(max-width:700px){.lm-promo-in{grid-template-columns:1fr}.lm-slide{aspect-ratio:4/3}}
+</style>
+
+<style>
+/* ===== أيقونات الأقسام ملوّنة متحركة (2026-12-29) ===== */
+.lm-cat svg{width:34px;height:34px;stroke-width:1.7;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lm-cat:hover svg{transform:translateY(-4px) rotate(-6deg) scale(1.18)}
+.lm-cat:nth-child(1) svg{stroke:#E91E63}.lm-cat:nth-child(2) svg{stroke:#1565C0}
+.lm-cat:nth-child(3) svg{stroke:#6A1B9A}.lm-cat:nth-child(4) svg{stroke:#2E7D32}
+.lm-cat:nth-child(5) svg{stroke:#EF6C00}.lm-cat:nth-child(6) svg{stroke:#AD1457}
+.lm-cat:nth-child(7) svg{stroke:#00838F}.lm-cat:nth-child(8) svg{stroke:#F9A825}
+.lm-cat:nth-child(9) svg{stroke:#4527A0}
+.lm-cat{position:relative;overflow:hidden}
+.lm-cat::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;border-radius:50%;background:#39FF14;opacity:0;transform:translateY(30%);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
+.lm-cat:hover::before{opacity:.28;transform:none}
+.lm-cat>*{position:relative;z-index:1}
+@keyframes lmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.lm-cat svg{animation:lmFloat 3.2s ease-in-out infinite}
+.lm-cat:nth-child(2n) svg{animation-delay:.5s}.lm-cat:nth-child(3n) svg{animation-delay:1s}
+@media(prefers-reduced-motion:reduce){.lm-cat svg{animation:none}}
+</style>
 </body>
 </html>
