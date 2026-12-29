@@ -2716,5 +2716,30 @@ header nav button:hover svg{color:#151515}
   });
 })();
 </script>
+
+<style>
+/* ===== مايلستون خطوات الطلب (2026-12-29) ===== */
+.lm-how-in{position:relative;overflow:hidden}
+.lm-how-in::before{content:"";position:absolute;top:43px;inset-inline:12%;height:4px;border-radius:99px;background:repeating-linear-gradient(90deg,#39FF14 0 14px,transparent 14px 26px);opacity:.55;animation:lmDash 1.4s linear infinite}
+@keyframes lmDash{to{background-position:26px 0}}
+.lm-step{position:relative;z-index:1}
+.lm-step i{width:56px;height:56px;font-size:1.15rem;box-shadow:0 0 0 6px #fff;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.lm-step:hover i{transform:scale(1.15) rotate(-6deg)}
+.lm-step::after{content:"";position:absolute;top:14px;inset-inline-start:50%;width:64px;height:64px;margin-inline-start:-32px;border-radius:50%;border:2px dashed rgba(57,255,20,.0)}
+.lm-how-in.in .lm-step i{animation:lmPop .6s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--s,0)*.35s)}
+@keyframes lmPop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.lm-how-in::before{animation:none}}
+</style>
+<script>
+(function(){
+  var steps=document.querySelectorAll('.lm-step');
+  steps.forEach(function(st,i){st.style.setProperty('--s',i);});
+  var box=document.querySelector('.lm-how-in');
+  if(box&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){box.classList.add('in');}})},{threshold:.35}).observe(box);
+  }else if(box)box.classList.add('in');
+})();
+</script>
 </body>
 </html>
