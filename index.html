@@ -2587,5 +2587,47 @@ footer{background:var(--lm-black)!important;color:#fff}
 .lm-nav2,.lm-cats-row,.cat-row,.cats-row{background:#1E1E1E!important}
 header *{border-color:rgba(255,255,255,.14)!important}
 </style>
+
+<style>
+/* ===== تنقية بصرية (2026-12-29) ===== */
+.hero{display:none!important}
+.lm-slide{transition:opacity .55s ease!important;transform:none!important}
+.lm-slide::after{display:none}
+.lm-slide h2 .w{display:inline-block;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.lm-slide.on h2 .w{opacity:1;transform:none}
+.lm-cats-in{overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.lm-cats-in::-webkit-scrollbar{display:none}
+.lm-cat{min-width:104px}
+.lm-banner::after{content:"";position:absolute;inset-inline-end:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(245,224,0,.14);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.lm-banner:hover::after{transform:scale(1.25)}
+@media(prefers-reduced-motion:reduce){.lm-slide h2 .w{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+(function(){
+  /* كشف كلمة كلمة مرة واحدة لكل شريحة */
+  document.querySelectorAll('.lm-slide h2').forEach(function(h){
+    h.innerHTML=h.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(Boolean).map(function(part,i){
+      if(/^\s+$/.test(part))return ' ';
+      return '<span class="w" style="transition-delay:'+(i*70)+'ms">'+part+'</span>';
+    }).join('');
+  });
+  /* أيقونات مخصصة لكل قسم */
+  var icons={
+    'عروض اليوم':'M3 12l9-9h9v9l-9 9z M7.5 7.5h.01',
+    'موبايلات':'M8 3h8v18H8z M11 18h2',
+    'إلكترونيات':'M4 14v-2a8 8 0 0116 0v2 M4 14h3v6H4z M17 14h3v6h-3z',
+    'السوبر ماركت':'M4 7h16l-1.5 9h-13z M6 7l-1-3H2 M9 20h.01 M17 20h.01',
+    'مستلزمات المنزل':'M4 11l8-7 8 7 M6 10v10h12V10',
+    'الموضة':'M9 4L4 7l2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 01-6 0z',
+    'الأجهزة':'M6 3h12v18H6z M6 9h12 M9 6h.01',
+    'ليمون مشوار':'M5 16l2-6h10l2 6 M4 16h16v4H4z M7 20v2 M17 20v2',
+    'قرطاسية':'M5 4h14v16H5z M9 4v16'
+  };
+  document.querySelectorAll('.lm-cat').forEach(function(card){
+    var label=card.textContent.trim(); var d=icons[label]; if(!d)return;
+    card.querySelector('svg').innerHTML='<path d="'+d+'"/>';
+  });
+})();
+</script>
 </body>
 </html>
