@@ -2504,5 +2504,60 @@ body{overflow-x:clip}.lm-promo{max-width:1120px;margin:14px auto 0;padding:0 16p
     .observe(cc,{childList:true,characterData:true,subtree:true});
 })();
 </script>
+
+<style>
+/* ===== تصميم السوق المصري (2026-12-29) ===== */
+body{background:#F6F5EC}
+.lm-cats,.lm-banners,.lm-seller,.lm-how{max-width:1120px;margin:18px auto 0;padding:0 16px}
+.lm-cats-in{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.lm-cat{background:#fff;border:1px solid #E7E9DC;border-radius:16px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:900;color:#164735;font-size:.86rem;transition:transform .25s,border-color .25s}
+.lm-cat:hover{transform:translateY(-4px);border-color:#C8F34C}
+.lm-cat svg{transition:transform .25s}.lm-cat:hover svg{transform:scale(1.15)}
+.lm-banners-in{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lm-banner{border-radius:20px;padding:clamp(20px,3vw,34px);color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden;position:relative}
+.lm-banner h3{color:#fff;font-size:clamp(1.3rem,2.6vw,1.9rem);margin:0;line-height:1.25}
+.lm-banner p{margin:0;font-weight:700;opacity:.92}
+.lm-banner button{align-self:flex-start;background:#C8F34C;color:#164735;border:0;font-weight:900;padding:9px 20px;border-radius:99px;transition:transform .22s}
+.lm-banner button:hover{transform:translateY(-2px)}
+.lm-banner-a{background:linear-gradient(120deg,#164735,#285B43)}
+.lm-banner-b{background:linear-gradient(120deg,#3B1D6E,#6D28D9)}
+.lm-seller-in{background:#164735;border-radius:20px;padding:clamp(22px,3.5vw,40px);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.lm-seller h3{color:#fff;font-size:clamp(1.4rem,3vw,2.1rem);margin:0 0 6px}
+.lm-seller p{margin:0;color:#DCEFE2;font-weight:700}
+.lm-seller button{background:#C8F34C;color:#164735;border:0;font-weight:900;padding:13px 30px;border-radius:99px;font-size:1rem;transition:transform .22s}
+.lm-seller button:hover{transform:translateY(-2px)}
+.lm-how-in{background:#fff;border:1px solid #E7E9DC;border-radius:20px;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
+.lm-step b{display:block;color:#164735;margin-top:6px}
+.lm-step span{color:#5B6B60;font-weight:700;font-size:.85rem}
+.lm-step i{display:grid;place-items:center;width:46px;height:46px;margin:auto;border-radius:50%;background:#EEF7D6;font-style:normal;font-weight:900;color:#164735}
+@media(max-width:900px){.lm-cats-in{grid-template-columns:repeat(5,1fr)}.lm-banners-in{grid-template-columns:1fr}.lm-how-in{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.lm-cats-in{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script>
+(function(){
+  var promo=document.querySelector('.lm-promo'); if(!promo) return;
+  var cats=[['deals','عروض اليوم'],['mobiles','موبايلات'],['electronics','إلكترونيات'],['grocery','السوبر ماركت'],['home','مستلزمات المنزل'],['fashion','الموضة'],['appliances','الأجهزة'],['mishwar','ليمون مشوار'],['stationery','قرطاسية']];
+  var ic='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#285B43" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 9h-13z"/><path d="M6 7l-1-3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>';
+  var el=document.createElement('div');
+  el.innerHTML=
+  '<section class="lm-cats" aria-label="أقسام سريعة"><div class="lm-cats-in">'+
+    cats.map(function(c){return '<button type="button" class="lm-cat" data-cat="'+c[0]+'">'+ic+c[1]+'</button>'}).join('')+
+  '</div></section>'+
+  '<section class="lm-banners"><div class="lm-banners-in">'+
+    '<div class="lm-banner lm-banner-a"><h3>كل ما تحتاجه للمنزل</h3><p>مستلزمات وأجهزة من محلات بلدك، توصلك لباب البيت.</p><button type="button" data-cat="home">تسوّق الآن</button></div>'+
+    '<div class="lm-banner lm-banner-b"><h3>الموبايلات والإلكترونيات</h3><p>أحدث الأجهزة والإكسسوارات من محلات منطقتك.</p><button type="button" data-cat="electronics">تسوّق الآن</button></div>'+
+  '</div></section>'+
+  '<section class="lm-seller"><div class="lm-seller-in"><div><h3>عندك محل؟ خلّي بلدك تعرفك!</h3><p>اعرض منتجاتك على منصة ليمون ووصّل لعملاء أكتر في صبيح وههيا.</p></div><button type="button" id="lm-join">انضم كمحل الآن</button></div></section>'+
+  '<section class="lm-how" aria-label="كيف تطلب"><div class="lm-how-in">'+
+    [['1','اختر المنتج','من محلات بلدك'],['2','اطلب الآن','ضيف للسلة وأكّد'],['3','تابع طلبك','من صفحة طلباتي'],['4','استلم طلبك','عند باب البيت']].map(function(s){
+      return '<div class="lm-step"><i>'+s[0]+'</i><b>'+s[1]+'</b><span>'+s[2]+'</span></div>'}).join('')+
+  '</div></section>';
+  promo.after(el);
+  el.addEventListener('click',function(e){
+    var c=e.target.closest('[data-cat]'); if(c){anavShop(c.dataset.cat);return;}
+    if(e.target.closest('#lm-join')) go('partner');
+  });
+})();
+</script>
 </body>
 </html>
