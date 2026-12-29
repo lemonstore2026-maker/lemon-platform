@@ -2694,5 +2694,27 @@ header *{border-color:rgba(255,255,255,.14)!important}
 .lm-cat:nth-child(2n) svg{animation-delay:.5s}.lm-cat:nth-child(3n) svg{animation-delay:1s}
 @media(prefers-reduced-motion:reduce){.lm-cat svg{animation:none}}
 </style>
+
+<style>
+/* ===== صف الروابط الثانوية أخضر وأزرار مميزة (2026-12-29) ===== */
+.lm-nav2,nav.secondary,.sub-nav{background:#0B3D2E!important}
+header nav button,header .nav2 button{border-radius:12px!important;margin:4px 2px;padding:9px 16px!important;transition:transform .25s,background .25s,color .25s}
+header nav button:hover{background:#39FF14!important;color:#151515!important;transform:translateY(-2px)}
+header nav button:hover svg{color:#151515}
+</style>
+<script>
+(function(){
+  /* صف الروابط اللي فيه الرئيسية/طلباتي/انضم كمحل */
+  document.querySelectorAll('nav,div').forEach(function(el){
+    var t=el.textContent;
+    if(el.children.length>=4 && el.children.length<=9 && t.indexOf('الرئيسية')>-1 && t.indexOf('انضم كمحل')>-1 && t.indexOf('الإدارة')>-1 && t.length<220){
+      el.style.background='#0B3D2E'; el.style.borderRadius='0';
+      el.querySelectorAll('button,a').forEach(function(b){
+        b.style.borderRadius='12px'; b.style.margin='4px 2px'; b.style.padding='9px 16px';
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
